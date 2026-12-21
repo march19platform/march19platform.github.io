@@ -479,8 +479,6 @@ main {
   justify-content: center;
 }
 
-/* Scoped to .pdf-viewer: the .spread-viewer measures offsetWidth, so padding
-   here would push its canvases past the container's content box. */
 .pdf-viewer .pdf-canvas-container {
   padding: var(--spacing-sm);
   align-items: center;
@@ -504,6 +502,43 @@ main {
   padding: var(--spacing-sm);
   background-color: var(--color-background);
   border-top: 1px solid var(--color-border);
+}
+
+/* Link row that closes a static preview, in place of .pdf-controls */
+.pdf-preview-links {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.pdf-preview-links .ada-download-link + .ada-download-link {
+  border-left: 1px solid var(--color-border);
+}
+
+/* Two viewers side by side (homepage): both cards take the height of the
+   taller one, so pages with different proportions still line up. */
+.preview-pair > .section {
+  display: flex;
+  flex-direction: column;
+}
+
+.preview-pair .section-title {
+  align-self: flex-start;
+}
+
+.preview-pair .pdf-viewer {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.preview-pair .pdf-canvas-container {
+  flex: 1;
+}
+
+.preview-pair .pdf-controls,
+.preview-pair .pdf-preview-links {
+  margin-top: auto;
+  min-height: 4.25rem;
 }
 
 .pdf-nav-btn {
@@ -940,312 +975,6 @@ main {
   height: 6px;
   background-color: var(--color-brand);
   border-radius: 50%;
-}
-
-/* Open Letter */
-.letter-text p,
-.letter-text ul,
-.letter-text ol {
-  margin-bottom: var(--spacing-sm);
-}
-
-.letter-text ul,
-.letter-text ol {
-  list-style: none;
-}
-
-.letter-text li {
-  position: relative;
-  padding-left: var(--spacing-md);
-  margin-bottom: var(--spacing-xs);
-}
-
-.letter-text ul li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.6em;
-  width: 6px;
-  height: 6px;
-  background-color: var(--color-brand);
-  border-radius: 50%;
-}
-
-.letter-questions {
-  counter-reset: letter-question;
-}
-
-.letter-questions li::before {
-  counter-increment: letter-question;
-  content: counter(letter-question) ".";
-  position: absolute;
-  left: 0;
-  color: var(--color-brand);
-  font-weight: 600;
-}
-
-.letter-text .letter-signature {
-  margin-bottom: 0;
-}
-
-/* Homepage preview: fills the height of the fanzin viewer beside it and clips
-   the letter with a fade; in a single column it falls back to min-height. */
-.letter-section {
-  display: flex;
-  flex-direction: column;
-}
-
-.letter-section .section-title {
-  align-self: flex-start;
-}
-
-.letter-preview {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  margin-bottom: var(--spacing-md);
-  border-radius: 8px;
-  overflow: hidden;
-  background-color: var(--color-background-alt);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-}
-
-.letter-preview-body {
-  position: relative;
-  flex: 1 1 0;
-  min-height: 24rem;
-  overflow: hidden;
-  padding: var(--spacing-sm) var(--spacing-sm) 0;
-}
-
-.letter-sheet {
-  min-height: 100%;
-  padding: var(--spacing-md);
-  background-color: var(--color-background);
-  border-radius: 4px 4px 0 0;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
-  font-size: var(--font-size-sm);
-}
-
-.letter-preview-body::after {
-  content: "";
-  position: absolute;
-  left: var(--spacing-sm);
-  right: var(--spacing-sm);
-  bottom: 0;
-  height: 7rem;
-  background: linear-gradient(to bottom, rgba(255, 255, 255, 0), var(--color-background));
-  pointer-events: none;
-}
-
-.letter-preview-cover {
-  position: absolute;
-  inset: 0;
-}
-
-.letter-preview-links {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-}
-
-.letter-preview-links .ada-download-link + .ada-download-link {
-  border-left: 1px solid var(--color-border);
-}
-
-/* Full letter page */
-.letter-page {
-  max-width: var(--content-width);
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.letter-preview-links .letter-preview-cta {
-  background-color: var(--color-brand);
-  border-top-color: var(--color-brand);
-  color: var(--color-text-on-brand);
-}
-
-.letter-preview-links .letter-preview-cta:hover {
-  background-color: var(--color-brand-dark);
-}
-
-/* Title row: the link to the other language version sits beside the title */
-.letter-page-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--spacing-xs) var(--spacing-sm);
-  margin-bottom: var(--spacing-md);
-}
-
-.letter-page-head .section-title {
-  margin-bottom: 0;
-}
-
-.lang-switch {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.375rem;
-  padding: 0.25rem 0.75rem;
-  color: var(--color-brand);
-  border: 1px solid var(--color-border);
-  border-radius: 4px;
-  font-size: var(--font-size-sm);
-  font-weight: 500;
-  text-decoration: none;
-}
-
-.lang-switch:hover {
-  border-color: var(--color-brand);
-}
-
-.letter-note {
-  margin-bottom: var(--spacing-md);
-  color: var(--color-text-light);
-  font-size: var(--font-size-sm);
-  font-style: italic;
-}
-
-.letter-callout {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--spacing-sm);
-  margin-bottom: var(--spacing-md);
-  padding: var(--spacing-sm) var(--spacing-md);
-  background-color: var(--color-background-alt);
-  border-left: 3px solid var(--color-brand);
-  border-radius: 4px;
-}
-
-.letter-callout p {
-  flex: 1 1 16rem;
-  font-weight: 500;
-}
-
-/* Send-an-e-mail block on the letter page */
-#send-email {
-  scroll-margin-top: 8rem;
-}
-
-.email-intro {
-  margin-bottom: var(--spacing-md);
-}
-
-.email-template {
-  border: 1px solid var(--color-border);
-  border-radius: 8px;
-  overflow: hidden;
-  background-color: var(--color-background);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-}
-
-.email-field {
-  display: flex;
-  align-items: center;
-  gap: var(--spacing-sm);
-  padding: var(--spacing-xs) var(--spacing-md);
-  background-color: var(--color-background-alt);
-  border-bottom: 1px solid var(--color-border);
-}
-
-.email-field-label {
-  flex: 0 0 4rem;
-  color: var(--color-text-light);
-  font-size: var(--font-size-sm);
-  font-weight: 500;
-}
-
-.email-field-value {
-  flex: 1;
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-
-.email-copy-btn {
-  padding: 0.25rem 0.75rem;
-  background-color: var(--color-background);
-  color: var(--color-brand);
-  border: 1px solid var(--color-border);
-  border-radius: 4px;
-  cursor: pointer;
-  font-family: inherit;
-  font-size: var(--font-size-sm);
-  font-weight: 500;
-}
-
-.email-copy-btn:hover {
-  border-color: var(--color-brand);
-}
-
-.email-body {
-  padding: var(--spacing-md);
-  white-space: pre-wrap;
-}
-
-.email-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--spacing-sm);
-  margin-top: var(--spacing-md);
-}
-
-/* .btn is declared later in this file, so these need the extra class to win */
-.btn.btn-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--spacing-xs);
-  border: 1px solid var(--color-brand);
-  cursor: pointer;
-  font-family: inherit;
-  font-size: inherit;
-}
-
-.btn.btn-outline {
-  background-color: var(--color-background);
-  color: var(--color-brand);
-  box-shadow: none;
-}
-
-.btn.btn-outline:hover {
-  background-color: var(--color-background-alt);
-  box-shadow: none;
-}
-
-/* The mobile header wraps to three rows and stays sticky */
-@media (max-width: 768px) {
-  #send-email {
-    scroll-margin-top: 14rem;
-  }
-}
-
-@media (max-width: 600px) {
-  /* Label and Copy share a row; the value gets the full width below */
-  .email-field {
-    flex-wrap: wrap;
-    row-gap: 0.25rem;
-    padding: var(--spacing-xs) var(--spacing-sm);
-  }
-
-  .email-field-label {
-    flex: 1;
-  }
-
-  .email-field-value {
-    order: 3;
-    flex-basis: 100%;
-  }
-
-  .email-body {
-    padding: var(--spacing-sm);
-  }
-
-  .email-actions .btn {
-    flex: 1 1 100%;
-  }
 }
 
 /* Grid */

@@ -221,6 +221,8 @@ Used for fanzins and ADA newsletters. Multiple viewers can exist on one page.
 
 The JavaScript in `base.njk` automatically initializes all `.pdf-viewer` elements.
 
+Leave out `.pdf-controls` for a static preview of page 1 (the 500th Day card on the homepage does this, with a `.pdf-preview-links` row in its place).
+
 ### Cards
 
 - `.card` — Base card styling
@@ -252,12 +254,14 @@ The JavaScript in `base.njk` automatically initializes all `.pdf-viewer` element
 
 ## Homepage Sections (in order)
 
-1. **Stay in Touch** — Social links (YouTube, Instagram, Spotify, Newsletter)
-2. **Read Our Latest Fanzin + Upcoming Panel Discussion** — Side-by-side grid
-3. **Highlights** — 3-item grid with featured content
-4. **Watch Our Latest Panel Discussion** — Embedded YouTube
-5. **Listen to Our Latest Spotify Episode** — Embedded Spotify
-6. **Our Projects** — 3-item grid
+1. **Read Our Latest Fanzin + 500th Day** — Side-by-side grid (`.preview-pair`): the fanzin viewer with its pager, and the 500th Day front page linking to `/500th-day/`
+2. **Watch Our Latest Panel Discussion** — Embedded YouTube
+3. **Listen to Our Latest Spotify Episode** — Embedded Spotify
+4. **Our Projects** — Card grid
+5. **Stay in Touch** — Social links (YouTube, Instagram, Spotify, Newsletter)
+6. **From Our Instagram** — Embedded posts
+
+The Highlights section is commented out in `index.njk`.
 
 ---
 

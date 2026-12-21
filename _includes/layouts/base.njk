@@ -1,14 +1,10 @@
 <!DOCTYPE html>
-<html lang="{{ lang or 'en' }}">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{{ title }} | {{ site.title }}</title>
   <meta name="description" content="{{ description or site.description }}">
-  {%- if otherLanguage %}
-  <link rel="alternate" hreflang="{{ lang }}" href="{{ site.url }}{{ page.url }}">
-  <link rel="alternate" hreflang="{{ otherLanguage.lang }}" href="{{ site.url }}{{ otherLanguage.url }}">
-  {%- endif %}
   <link rel="icon" type="image/png" href="/assets/images/march19platform_logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -76,9 +72,12 @@
         const prevBtn = pdfContainer.querySelector('[id$="-prev"], #pdf-prev');
         const nextBtn = pdfContainer.querySelector('[id$="-next"], #pdf-next');
 
+        // A viewer without .pdf-controls is a static preview of page 1
+        const hasControls = Boolean(prevBtn && nextBtn);
+
         let currentPage = 1;
         const totalPages = pdf.numPages;
-        pageCountSpan.textContent = totalPages;
+        if (pageCountSpan) pageCountSpan.textContent = totalPages;
 
         const canvasContainer = pdfContainer.querySelector('.pdf-canvas-container');
 
@@ -105,25 +104,29 @@
           canvas.style.height = (viewport.height / dpr) + 'px';
 
           await page.render({ canvasContext: context, viewport: viewport }).promise;
-          pageNumSpan.textContent = pageNum;
+          if (pageNumSpan) pageNumSpan.textContent = pageNum;
 
-          prevBtn.disabled = pageNum <= 1;
-          nextBtn.disabled = pageNum >= totalPages;
+          if (hasControls) {
+            prevBtn.disabled = pageNum <= 1;
+            nextBtn.disabled = pageNum >= totalPages;
+          }
         }
 
-        prevBtn.addEventListener('click', () => {
-          if (currentPage > 1) {
-            currentPage--;
-            renderPage(currentPage);
-          }
-        });
+        if (hasControls) {
+          prevBtn.addEventListener('click', () => {
+            if (currentPage > 1) {
+              currentPage--;
+              renderPage(currentPage);
+            }
+          });
 
-        nextBtn.addEventListener('click', () => {
-          if (currentPage < totalPages) {
-            currentPage++;
-            renderPage(currentPage);
-          }
-        });
+          nextBtn.addEventListener('click', () => {
+            if (currentPage < totalPages) {
+              currentPage++;
+              renderPage(currentPage);
+            }
+          });
+        }
 
         let resizeTimer;
         window.addEventListener('resize', () => {
